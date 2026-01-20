@@ -1,0 +1,41 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Pizzas{% endblock %}
+
+{% block body %}
+    <h1>Pizzas</h1>
+
+    {% if pizzas is empty %}
+        <p>No pizzas yet.</p>
+    {% else %}
+        <ul>
+            {% for pizza in pizzas %}
+
+                <li>
+                    <strong>{{ pizza.nom }}</strong><br>
+                     {{ pizza.secretIngredient }}<br>
+
+                    <a href="{{ path('pizza_edit', { id: pizza.id }) }}">
+                        Modifier
+                    </a>
+                    |
+                    {# <a href="{{ path('pizza_delete', { id: pizza.id }) }}"
+                       onclick="return confirm('Supprimer cette pizza ?');">
+                        Supprimer
+                    </a> #}
+                </li>
+                <form method="post"
+                    action="{{ path('pizza_delete', { id: pizza.id }) }}"
+                     onsubmit="return confirm('Supprimer cette pizza ?');">
+                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ pizza.id) }}">
+                    <button type="submit">Supprimer</button>
+                </form>
+
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <br>
+
+    <a href="{{ path('pizza_new') }}"> Ajouter une pizza</a>
+{% endblock %}
